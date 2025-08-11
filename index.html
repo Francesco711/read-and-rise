@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coral Elementary School — Project eREAD & RISE — Vocabulary Builder Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.svg" alt="Logo" class="logo" />
+      <div class="titles">
+        <h1>eREAD & RISE</h1>
+        <p id="brandLine">Coral Elementary School — Project eREAD & RISE</p>
+      </div>
+    </div>
+    <div class="brand-controls">
+      <input id="brandName" type="text" placeholder="School / Program Name" value="Coral Elementary School — Project eREAD & RISE"/>
+      <input id="brandAccent" type="color" value="#1b5e20" title="Accent colour"/>
+      <button id="applyBrand">Apply Branding</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button class="tab active" data-target="home">Home</button>
+      <button class="tab" data-target="wordbank">Word Bank</button>
+      <button class="tab" data-target="flashcards">Flashcards</button>
+      <button class="tab" data-target="matching">Word‑Matching</button>
+      <button class="tab" data-target="crossword">Crossword</button>
+    </nav>
+
+    <section id="home" class="panel active">
+      <h2>Welcome</h2>
+      <p>This build is pre‑branded for <strong>Coral Elementary School</strong> and ships with a starter <em>Grades 3–6</em> word list.</p>
+      <ul>
+        <li><strong>Flashcards</strong> — flip, listen (🔊), mark Known</li>
+        <li><strong>Word‑Matching</strong> — match words to definitions, auto‑score</li>
+        <li><strong>Crossword</strong> — auto‑build a mini puzzle from your Word Bank</li>
+      </ul>
+      <div class="cta">
+        <button data-goto="flashcards" class="primary">Start Flashcards</button>
+        <button data-goto="matching">Play Matching</button>
+        <button data-goto="crossword">Build Crossword</button>
+      </div>
+    </section>
+
+    <section id="wordbank" class="panel">
+      <h2>Word Bank</h2>
+      <p>Import more words or edit the starter list. Changes are saved locally in this browser.</p>
+      <div class="bank-actions">
+        <textarea id="bulkImport" placeholder='Bulk import (CSV/TSV): word, definition, sentence (optional)'></textarea>
+        <div class="row">
+          <button id="importCSV">Import</button>
+          <button id="exportJSON">Export JSON</button>
+          <input type="file" id="importJSON" accept="application/json"/>
+        </div>
+      </div>
+
+      <form id="addWordForm" class="card">
+        <input type="text" id="wWord" placeholder="Word" required/>
+        <input type="text" id="wDef" placeholder="Definition" required/>
+        <input type="text" id="wSent" placeholder="Use in a sentence (optional)"/>
+        <button type="submit">Add to Word Bank</button>
+      </form>
+
+      <div id="wordList"></div>
+    </section>
+
+    <section id="flashcards" class="panel">
+      <h2>Flashcards</h2>
+      <div class="controls">
+        <label>Shuffle <input type="checkbox" id="fcShuffle" checked></label>
+        <label>Show sentence <input type="checkbox" id="fcSentence"></label>
+        <button id="fcStart">Start</button>
+      </div>
+      <div id="flashcard" class="flashcard hidden">
+        <div class="fc-face fc-front">
+          <div class="fc-word" id="fcWord">word</div>
+          <div class="fc-actions">
+            <button id="speakWord" title="Speak">🔊</button>
+            <button id="flipToDef">Flip</button>
+          </div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-def" id="fcDef">definition</div>
+          <div class="fc-sent" id="fcSent"></div>
+          <div class="fc-actions">
+            <button id="flipToWord">Back</button>
+            <button id="markKnown">Mark Known ✅</button>
+            <button id="nextCard">Next ➡️</button>
+          </div>
+        </div>
+      </div>
+      <div id="fcSummary" class="summary"></div>
+    </section>
+
+    <section id="matching" class="panel">
+      <h2>Word‑Matching Game</h2>
+      <div class="controls">
+        <label>Items per round
+          <input type="number" id="matchCount" min="3" max="10" value="6">
+        </label>
+        <button id="startMatch">Start Round</button>
+      </div>
+      <div id="matchBoard" class="match-grid"></div>
+      <div id="matchStatus" class="summary"></div>
+    </section>
+
+    <section id="crossword" class="panel">
+      <h2>Mini Crossword</h2>
+      <p>Auto‑build a small crossword from your Word Bank. Words (3–9 letters) only.</p>
+      <div class="controls">
+        <label>Grid size
+          <input type="number" id="cwSize" min="7" max="13" value="9">
+        </label>
+        <button id="buildCrossword">Build</button>
+        <button id="clearCrossword">Clear</button>
+      </div>
+      <div id="cwContainer"></div>
+      <div id="cwClues" class="clues"></div>
+      <div class="summary small">
+        Tip: Click a cell to type a letter. Green = correct. Use your word list’s definitions as clues.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> eREAD & RISE • Coral Elementary School • Works offline after first load</small>
+  </footer>
+
+  <script>window.__BRAND_DEFAULT__ = {name: "Coral Elementary School — Project eREAD & RISE", accent: "#1b5e20"};</script>
+  <script>window.__STARTER_WORDS__ = [{"word": "absorb", "def": "to soak up or take in", "sent": "Sponges absorb water quickly."}, {"word": "adapt", "def": "to change to fit new conditions", "sent": "Animals adapt to survive in different climates."}, {"word": "arrange", "def": "to put things in a neat order", "sent": "Please arrange the books on the shelf."}, {"word": "balance", "def": "to keep steady and not fall", "sent": "Tightrope walkers must balance carefully."}, {"word": "bundle", "def": "a group of things tied together", "sent": "He carried a bundle of sticks."}, {"word": "curious", "def": "eager to learn or know", "sent": "The curious cat peeked inside the box."}, {"word": "decode", "def": "to figure out the meaning of words", "sent": "We decode new words when we read."}, {"word": "diagram", "def": "a simple drawing that explains something", "sent": "The plant diagram showed each part."}, {"word": "estimate", "def": "to guess a number or amount", "sent": "We estimate how long the trip will take."}, {"word": "example", "def": "a thing that shows what something is like", "sent": "The teacher gave an example sentence."}, {"word": "expand", "def": "to become larger", "sent": "Hot air makes a balloon expand."}, {"word": "fluency", "def": "smooth, accurate reading with expression", "sent": "Practice helps build reading fluency."}, {"word": "glance", "def": "a quick look", "sent": "A glance at the sky showed dark clouds."}, {"word": "include", "def": "to have as part of the whole", "sent": "The set will include batteries."}, {"word": "inform", "def": "to give information", "sent": "A sign can inform drivers of roadworks."}, {"word": "locate", "def": "to find something", "sent": "Use the map to locate the museum."}, {"word": "predict", "def": "to say what may happen next", "sent": "Can you predict the story\u2019s ending?"}, {"word": "primary", "def": "most important; first", "sent": "Our primary goal is to finish the project."}, {"word": "resilient", "def": "able to recover from difficulties", "sent": "A resilient student keeps trying."}, {"word": "summarize", "def": "to tell the main points briefly", "sent": "Summarize the chapter in two sentences."}, {"word": "transport", "def": "to move people or goods", "sent": "Trucks transport food to markets."}, {"word": "vivid", "def": "very clear and bright in the mind", "sent": "The poem paints a vivid picture."}, {"word": "whisper", "def": "to speak very softly", "sent": "They whisper during library time."}, {"word": "wonder", "def": "to feel curious or amazed", "sent": "I wonder how the magic trick works."}];</script>
+  <script src="app.js"></script>
+</body>
+</html>
